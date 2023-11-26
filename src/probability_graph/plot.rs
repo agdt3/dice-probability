@@ -1,8 +1,8 @@
-use plotters::prelude::{BitMapBackend, ChartBuilder, Color, IntoDrawingArea, IntoSegmentedCoord, LabelAreaPosition, Rectangle, RED, SegmentValue, WHITE};
+use plotters::prelude::{ChartBuilder, Color, IntoDrawingArea, IntoSegmentedCoord, LabelAreaPosition, Rectangle, RED, SegmentValue, SVGBackend, WHITE};
 use crate::probability_graph::probability_data_point::ProbabilityDataPoint;
 
 pub fn plot_distribution(success_distribution: &Vec<ProbabilityDataPoint>) {
-    let root_area = BitMapBackend::new("images/plot.png", (1024, 768))
+    let root_area = SVGBackend::new("images/plot.svg", (1024, 768))
         .into_drawing_area();
     root_area.fill(&WHITE).unwrap();
 
